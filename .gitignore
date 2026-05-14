@@ -1,9 +1,32 @@
-﻿AppData/
-node_modules/
-.DS_Store
-.env
-.vscode/
+﻿# Windows
+AppData/
+Contacts/
+Downloads/
+Favorites/
+Music/
+Pictures/
+Videos/
+Searches/
+OneDrive/
+CrossDevice/
+Harjoitusi/
+Links/
+*.lnk
+NTUSER.DAT*
+ntuser.*
+
+# Python
 .ipython/
 .conda/
-.android/
+.jupyter/
+.matplotlib/
+__pycache__/
+
+# Development
+.vscode/
+node_modules/
+.env
 .gitconfig
+
+# macOS
+.DS_Store
