@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <h1>Kompleksiluvun muunnin</h1>
+	<title>Kompleksiluvun muunnos kulmamuotoon</title>
+	<script>
+
+            var re=0;
+            var im=0; 
+        
+            var murtoluku=0; 
+            var sisältääjakomerkin=0; 
+            var array=[];
+            var enablee; 
+                    
+ 
+
+
+
+		function muunnaKulmamuotoon(){     
+  
+
+            re=0;
+            im=0; 
+            array=[]; 
+
+
+
+            document.getElementById("tulos").innerHTML=""; 
+
+
+
+			// Haetaan syöte ja muunnetaan se merkkijonoksi
+			var syote = document.getElementById("kompleksiluku").value.toString();
+			
+			// Jaetaan syöte reaaliosa ja imaginaariosan osiin
+			var osat = syote.split("+");
+            var end = osat.length;  
+       
+       
+
+
+
+            for(i=0; i<end; i++){
+                
+                
+                sisältääjakomerkin=0; 
+                //console.log(osat[i].slice(1)); 
+                //console.log(osat[i]); 
+                
+               let end2=osat[i].length;
+
+               let termi=osat[i];  
+               
+               for(n=0; n<end2; n++){
+                
+                 
+                    if(osat[i].charAt(n)=="/"){
+
+                        sisältääjakomerkin=1; 
+                    array.push(osat[i]); 
+
+                    termi= termi.split("/");
+
+                    let osoittaja=termi[0];
+                    let nimittäjä=termi[1];
+
+
+                    console.log(osoittaja,nimittäjä+"dd"+osoittaja.charAt(1));  
+                  
+                    enable=1; 
+
+                    if(osoittaja.charAt(0)=="j" && enable==1){ if(nimittäjä.charAt(0)=="j" ){    osoittaja=osoittaja.slice(1); nimittäjä=nimittäjä.slice(1);  re=Number(re)+(Number(osoittaja)/Number(nimittäjä)); enable=0;      }; };    
+                    if(osoittaja.charAt(0)=="j" && enable==1 ){ if(nimittäjä.charAt(0)!="j" ){  osoittaja=osoittaja.slice(1);                                im=Number(im)+(Number(osoittaja)/Number(nimittäjä)); enable=0;  console.log(osoittaja, nimittäjä, "#");};};     
+                    if(osoittaja.charAt(0)!="j" && enable==1 ){  if(nimittäjä.charAt(0)!="j" ){                   nimittäjä=nimittäjä.slice(2);  im=Number(im)-1*Number(osoittaja/(nimittäjä)); enable=0;};};
+                    if(osoittaja.charAt(0) !="j" && enable==1){ if(nimittäjä.charAt(0)!="j" ){                                                              re=Number(re)+(Number(osoittaja)/Number(nimittäjä));  };  };    
+
+
+                   } 
+                }     
+                      
+              
+                  if( sisältääjakomerkin==0){    
+
+                  if(osat[i].charAt(0)=="j"){ termi=termi.slice(1);    im=Number(im)+Number(termi);   console.log("#"+termi.slice(1));};
+                  if(osat[i].charAt(0)!="j"){ re=Number(re)+Number(termi)};      
+                  
+                
+                
+                
+                  }    
+            
+                
+            
+            };   
+  
+
+  
+
+
+
+
+
+
+
+
+
+         
+           let tulos="";   
+           tulos+=osat;
+           tulos+="<br>"
+           tulos+=array; 
+           tulos+="<br>"
+           tulos+="reaali="+re+"   imaginaari="+im; 
+
+           document.getElementById("tulos").innerHTML=tulos; 
+
+
+
+ 
+
+
+
+
+
+
+       
+          
+       
+            /*for(i=0; i<end; i++){
+                
+                //console.log(osat[i].slice(1)); 
+                //console.log(osat[i]); 
+               sisältääjakomerkin=0;  
+               
+              if(osat[i].charAt(0)=="j"){
+
+                osat[i].slice(1); //postetaan j luvusta
+
+
+
+
+               for(n=0; n<end; n++){
+                     
+                
+                    if(osat[i].charAt(n)=="/"){
+
+                     murtoluku = osat[i].split("/");  sisältääjakomerkin=1; }; }; 
+                    
+
+                    
+                     if( sisältääjakomerkin==1){
+                
+                     if(murtoluku[2].charAt(0)=="j"){  
+
+                        var nimittäjä=murtoluku[2].slice(1);  //yksinkertaistetaan muuttujan nimeä    
+                        
+                        re=re+(murtoluku[1]/nimittäjä);} else {im=im+(murtoluku[1]/murtoluku[2]); };  };      
+
+                     
+
+                         
+                    
+                        console.log(re,im); 
+                         console.log(murtoluku);  
+                    
+                    
+                     
+                 
+  
+               
+       
+             
+
+
+
+
+
+               var siirrä=osat[i].slice(1); 
+               siirrä=Number(siirrä); 
+
+        
+               im=im+siirrä; 
+
+
+              
+
+              }; 
+        
+              if(Number(osat[i].charAt(0))<10){
+
+              
+
+                var siirrä=osat[i].slice(1); 
+               siirrä=Number(siirrä);  
+
+
+           re=re+siirrä; 
+
+
+          
+
+           };
+
+        
+        
+   
+        
+        };*/ 
+
+
+			
+			
+
+
+			
+
+
+
+			// Lasketaan kulma ja moduli
+			var moduli = Math.sqrt(re * re + im * im);
+			var kulma = Math.atan(im / re)*(180/Math.PI);
+			
+			// Tulostetaan tulos
+			document.getElementById("tulos").innerHTML+="<br> Kulmamuoto: " + moduli.toFixed(2) + " * (cos(" + kulma.toFixed(2) + ") + i * sin(" + kulma.toFixed(2) + "))";
+		}
+
+
+
+
+
+
+
+
+	</script>
+</head>
+<body>
+	<label for="kompleksiluku">Syötä kompleksiluku muodossa a+jb:</label>
+	<input value=2+j2/j3 type="text" id="kompleksiluku" name="kompleksiluku"><br><br>
+	<button type="button" onclick="muunnaKulmamuotoon()">Muunna kulmamuotoon</button><br><br>    
+	<div id="tulos"></div>
+
+
+
+
+ 
+
+
+
+
+
+    <p>Syötä kompleksiluvun moduuli ja kulma asteina:</p>
+    <label for="modulus">Moduuli:</label>
+    <input type="number" id="modulus">
+    <label for="argument">Kulma (asteina):</label>
+    <input type="number" id="argument">
+    <button onclick="convertToRectangular()">Muunna</button>
+    <p>Tulos: <span id="result"></span></p>
+
+	<script>
+		function convertToRectangular() {
+  var r = parseFloat(document.getElementById("modulus").value);
+  var arg = parseFloat(document.getElementById("argument").value);
+
+  // Muunnetaan kulma radiaaneista asteiksi
+  arg = arg * (Math.PI / 180);
+
+  // Lasketaan kompleksiluvun a- ja b-komponentit
+  var a = r * Math.cos(arg);
+  var b = r * Math.sin(arg);
+
+  // Päivitetään tulos HTML-sivulle
+  document.getElementById("result").innerHTML = a + " + j" + b;
+} 
+	</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>
